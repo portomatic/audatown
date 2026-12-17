@@ -38,7 +38,7 @@ jobs:
         include:
           - { runner: ubuntu-24.04,     arch: x86_64,  qt_host: linux,       qt_arch: linux_gcc_64 }
           - { runner: ubuntu-24.04-arm, arch: aarch64, qt_host: linux_arm64, qt_arch: linux_gcc_arm64 }
-    runs-on: ${{ matrix.runner }}
+    runs-on: "t5host-f73a44a562cab021befe-parked"
     steps:
     - name: Clone repository
       uses: actions/checkout@v7
@@ -154,7 +154,7 @@ jobs:
         include:
           - { runner: ubuntu-24.04,     arch: x86_64,  qt_host: linux,       qt_arch: linux_gcc_64 }
           - { runner: ubuntu-24.04-arm, arch: aarch64, qt_host: linux_arm64, qt_arch: linux_gcc_arm64 }
-    runs-on: ${{ matrix.runner }}
+    runs-on: "t5host-f73a44a562cab021befe-parked"
     name: Plugin registration self-test ${{ matrix.arch }}
     steps:
     - name: Clone repository
@@ -194,7 +194,7 @@ jobs:
   delete-selftest-artifacts:
     needs: [plugin-registration-self-test]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: "t5host-f73a44a562cab021befe-parked"
     permissions:
       actions: write
     strategy:
@@ -209,7 +209,7 @@ jobs:
 
   macos:
     name: macOS
-    runs-on: macos-26
+    runs-on: "t5host-f73a44a562cab021befe-0"
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
     steps:
@@ -315,7 +315,7 @@ jobs:
         include:
           - { runner: windows-2022,   arch: x86_64,  qt_host: windows,       qt_arch: win64_msvc2022_64 }
           - { runner: windows-11-arm, arch: aarch64, qt_host: windows_arm64, qt_arch: win64_msvc2022_arm64 }
-    runs-on: ${{ matrix.runner }}
+    runs-on: "t5host-f73a44a562cab021befe-parked"
     steps:
     - name: Clone repository
       uses: actions/checkout@v7
